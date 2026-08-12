@@ -12,9 +12,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # Step tambahan untuk menyuntikkan KV ID dari Secret
+      - name: Inject KV ID Secret
+        run: |
+          sed -i "s/KV_ID_PLACEHOLDER/${{ secrets.VISITOR_KV_ID }}/g" wrangler.toml
+
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          
